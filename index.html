@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para ti — 08.12</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Inter:wght@300;400;500&family=Caveat:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f4ede4;
+    --cream-dark: #ebe1d3;
+    --ink: #2a2520;
+    --ink-soft: #5a524a;
+    --terracotta: #b5563a;
+    --terracotta-soft: #c87a5f;
+    --olive: #6b7355;
+    --olive-soft: #8a9270;
+    --gold: #a8895a;
+    --gold-soft: #c9b089;
+    --rose: #c9a59a;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-weight: 300;
+    line-height: 1.6;
+    overflow-x: hidden;
+    position: relative;
+  }
+  body::before {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: 
+      radial-gradient(circle at 20% 30%, rgba(181, 86, 58, 0.03) 0%, transparent 50%),
+      radial-gradient(circle at 80% 70%, rgba(107, 115, 85, 0.03) 0%, transparent 50%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  body::after {
+    content: '';
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.4'/%3E%3C/svg%3E");
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 2;
+    mix-blend-mode: multiply;
+  }
+  .container { max-width: 1100px; margin: 0 auto; padding: 0 40px; position: relative; z-index: 3; }
+  .top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 30px 40px;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    border-bottom: 1px solid rgba(42, 37, 32, 0.1);
+  }
+  .top-bar .dot {
+    width: 4px; height: 4px;
+    background: var(--terracotta);
+    border-radius: 50%;
+    display: inline-block;
+    margin: 0 12px;
+  }
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 80px 0;
+    position: relative;
+  }
+  .hero-label {
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .hero-label::before {
+    content: '';
+    width: 40px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.5rem, 11vw, 9rem);
+    font-weight: 300;
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    color: var(--ink);
+    margin-bottom: 50px;
+  }
+  .hero-title em {
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+  .hero-title .line {
+    display: block;
+    overflow: hidden;
+  }
+  .hero-title .line span {
+    display: inline-block;
+    animation: slideUp 1.2s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    transform: translateY(100%);
+  }
+  .hero-title .line:nth-child(2) span { animation-delay: 0.15s; }
+  .hero-title .line:nth-child(3) span { animation-delay: 0.3s; }
+  @keyframes slideUp { to { transform: translateY(0); } }
+  .hero-meta {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(42, 37, 32, 0.15);
+  }
+  .hero-meta .meta-item {
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .hero-meta .meta-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 8px;
+    display: block;
+  }
+  .scroll-hint {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    writing-mode: vertical-rl;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+  .scroll-hint::after {
+    content: '';
+    width: 1px;
+    height: 60px;
+    background: var(--terracotta);
+    animation: scrollLine 2s ease-in-out infinite;
+  }
+  @keyframes scrollLine {
+    0%, 100% { transform: scaleY(0.3); transform-origin: top; }
+    50% { transform: scaleY(1); transform-origin: top; }
+  }
+  section.chapter { padding: 120px 0; position: relative; }
+  .chapter-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(5rem, 15vw, 10rem);
+    font-weight: 300;
+    color: var(--cream-dark);
+    line-height: 1;
+    position: absolute;
+    top: 60px;
+    right: 40px;
+    z-index: 0;
+    font-style: italic;
+  }
+  .chapter-label {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    position: relative;
+    z-index: 2;
+  }
+  .chapter-label::before {
+    content: '';
+    width: 30px;
+    height: 1px;
+    background: var(--terracotta);
+  }
+  .chapter-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 50px;
+    max-width: 800px;
+    position: relative;
+    z-index: 2;
+  }
+  .chapter-title em {
+    font-style: italic;
+    color: var(--terracotta);
+  }
+  .chapter-text {
+    font-size: 1.05rem;
+    line-height: 1.9;
+    color: var(--ink-soft);
+    max-width: 620px;
+    position: relative;
+    z-index: 2;
+  }
+  .chapter-text p + p { margin-top: 1.5em; }
+  .chapter-text .lead {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    color: var(--ink);
+    font-weight: 400;
+    font-style: italic;
+    margin-bottom: 1.5em;
+  }
+  .split-layout {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: start;
+  }
+  .split-layout .sticky-side {
+    position: sticky;
+    top: 100px;
+  }
+  .qualities-list {
+    list-style: none;
+    counter-reset: quality;
+  }
+  .qualities-list li {
+    counter-increment: quality;
+    padding: 35px 0;
+    border-top: 1px solid rgba(42, 37, 32, 0.12);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 30px;
+    align-items: start;
+    transition: all 0.4s ease;
+  }
+  .qualities-list li:last-child {
+    border-bottom: 1px solid rgba(42, 37, 32, 0.12);
+  }
+  .qualities-list li:hover { padding-left: 15px; }
+  .qualities-list li::before {
+    content: counter(quality, decimal-leading-zero);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.8rem;
+    font-style: italic;
+    color: var(--terracotta);
+    font-weight: 400;
+  }
+  .qualities-list .q-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 400;
+    color: var(--ink);
+    margin-bottom: 8px;
+    line-height: 1.2;
+  }
+  .qualities-list .q-desc {
+    font-size: 0.95rem;
+    color: var(--ink-soft);
+    line-height: 1.7;
+  }
+  .pullquote {
+    padding: 100px 0;
+    text-align: center;
+    position: relative;
+  }
+  .pullquote::before,
+  .pullquote::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 60px;
+    background: var(--gold);
+  }
+  .pullquote::before { top: 0; }
+  .pullquote::after { bottom: 0; }
+  .pullquote blockquote {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1.3;
+    color: var(--ink);
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 0 20px;
+  }
+  .pullquote cite {
+    display: block;
+    margin-top: 30px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--terracotta);
+    font-style: normal;
+  }
+  .reasons-list {
+    list-style: none;
+    counter-reset: reason;
+  }
+  .reasons-list li {
+    counter-increment: reason;
+    padding: 30px 0;
+    border-top: 1px solid rgba(42, 37, 32, 0.12);
+    display: grid;
+    grid-template-columns: 60px 1fr;
+    gap: 25px;
+    align-items: start;
+  }
+  .reasons-list li:last-child { border-bottom: 1px solid rgba(42, 37, 32, 0.12); }
+  .reasons-list li::before {
+    content: counter(reason, upper-roman) ".";
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--terracotta-soft);
+    font-weight: 300;
+  }
+  .reasons-list .r-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.35rem;
+    font-weight: 400;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .letter-section {
+    background: var(--cream-dark);
+    padding: 120px 0;
+    margin-top: 80px;
+    position: relative;
+  }
+  .letter-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+    height: 80px;
+    background: var(--gold);
+  }
+  .letter-wrapper {
+    max-width: 680px;
+    margin: 0 auto;
+    padding: 0 40px;
+  }
+  .letter-header {
+    text-align: center;
+    margin-bottom: 60px;
+  }
+  .letter-header .small {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 20px;
+  }
+  .letter-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 6vw, 4rem);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--ink);
+    line-height: 1.1;
+  }
+  .letter-body {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem;
+    line-height: 1.8;
+    color: var(--ink);
+    font-weight: 400;
+  }
+  .letter-body p { margin-bottom: 1.5em; }
+  .letter-body .dropcap::first-letter {
+    font-size: 4.5rem;
+    float: left;
+    line-height: 0.9;
+    padding: 8px 12px 0 0;
+    color: var(--terracotta);
+    font-weight: 500;
+  }
+  .letter-signature {
+    margin-top: 60px;
+    padding-top: 40px;
+    border-top: 1px solid rgba(42, 37, 32, 0.15);
+    text-align: right;
+  }
+  .letter-signature .handwritten {
+    font-family: 'Caveat', cursive;
+    font-size: 2.2rem;
+    color: var(--terracotta);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+  .letter-signature .date {
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  footer {
+    padding: 60px 40px;
+    text-align: center;
+    border-top: 1px solid rgba(42, 37, 32, 0.1);
+  }
+  footer .monogram {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-style: italic;
+    color: var(--terracotta);
+    margin-bottom: 15px;
+    letter-spacing: 0.1em;
+  }
+  footer .small-text {
+    font-size: 0.7rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 1s ease, transform 1s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+  @media (max-width: 768px) {
+    .container { padding: 0 25px; }
+    .top-bar { padding: 20px 25px; font-size: 0.65rem; }
+    .hero { padding: 60px 0; }
+    .hero-meta { grid-template-columns: 1fr; gap: 30px; }
+    .scroll-hint { display: none; }
+    .chapter-number { font-size: 5rem; top: 30px; right: 20px; }
+    section.chapter { padding: 80px 0; }
+    .split-layout { grid-template-columns: 1fr; gap: 40px; }
+    .split-layout .sticky-side { position: static; }
+    .qualities-list li { grid-template-columns: 40px 1fr; gap: 15px; padding: 25px 0; }
+    .reasons-list li { grid-template-columns: 40px 1fr; gap: 15px; padding: 20px 0; }
+    .letter-wrapper { padding: 0 25px; }
+    .pullquote { padding: 60px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="top-bar">
+  <span>Edición Especial</span>
+  <span><span class="dot"></span>08 · 12 · 2026<span class="dot"></span></span>
+  <span>Panamá</span>
+</div>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-label">Día de la Madre</div>
+    <h1 class="hero-title">
+      <span class="line"><span>Para la mujer</span></span>
+      <span class="line"><span>que me enseñó</span></span>
+      <span class="line"><span>qué es <em>amar</em>.</span></span>
+    </h1>
+    <div class="hero-meta">
+      <div class="meta-item">
+        <span class="meta-label">Dedicado a</span>
+        La mujer más fuerte que conozco. La que ama sin condiciones, la que se levanta cada día, la que construye un mundo mejor con sus manos.
+      </div>
+      <div class="meta-item">
+        <span class="meta-label">Por</span>
+        Alguien que tiene la suerte de conocerte. De saber la madre extraordinaria que eres. De querer estar en tu vida, hoy y siempre.
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint">Desliza</div>
+</section>
+
+<section class="chapter">
+  <div class="container">
+    <div class="chapter-number">01</div>
+    <div class="chapter-label reveal">Capítulo uno</div>
+    <h2 class="chapter-title reveal">Lo que <em>sé</em> de ti, aunque no lo digas.</h2>
+    <div class="split-layout">
+      <div class="sticky-side reveal">
+        <p class="chapter-text">
+          <span class="lead">No necesito verlo todo para saberlo. Hay cosas de ti que se notan sin que las expliques. Se te notan en la voz, en la forma en que hablas de él, en la manera en que lo mencionas.</span>
+          Estas son algunas de las razones por las que te admiro, incluso desde afuera.
+        </p>
+      </div>
+      <ul class="qualities-list reveal">
+        <li>
+          <div>
+            <div class="q-title">Tu fuerza silenciosa</div>
+            <div class="q-desc">La que no se anuncia, la que simplemente está. La que te hace levantarte cada día y sacar todo adelante, sin hacer ruido, sin pedir aplausos.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="q-title">El amor con el que hablas de él</div>
+            <div class="q-desc">Cada vez que lo mencionas, se te cambia la voz. Ahí se nota todo. Ahí se nota que eres mamá de verdad, de las que aman sin medida.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="q-title">Tu capacidad de darlo todo</div>
+            <div class="q-desc">Lo que entregas sin que nadie te lo pida. Sin esperar nada a cambio. Eso no se aprende, se lleva dentro. Y tú lo llevas.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="q-title">Tu paciencia infinita</div>
+            <div class="q-desc">La que usas para todo. Para él, para la vida, para los días difíciles. La que te hace seguir cuando todo pesa.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="q-title">Lo que eres más allá de ser mamá</div>
+            <div class="q-desc">Porque eres mujer, eres tú, eres completa. Y aun así, eliges dar tanto. Eso no es sacrificio, es amor del bueno.</div>
+          </div>
+        </li>
+        <li>
+          <div>
+            <div class="q-title">La madre que él tiene</div>
+            <div class="q-desc">Aunque yo no lo haya conocido todavía, sé que tiene suerte. Porque te tiene a ti. Y eso, para un hijo, lo es todo.</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="pullquote reveal">
+  <div class="container">
+    <blockquote>
+      "No hace falta ver todo<br>para reconocer lo bueno.<br>A ti te reconozco de lejos."
+    </blockquote>
+    <cite>— Para ti</cite>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="container">
+    <div class="chapter-number">02</div>
+    <div class="chapter-label reveal">Capítulo dos</div>
+    <h2 class="chapter-title reveal">Lo que <em>quiero</em> vivir contigo.</h2>
+    <p class="chapter-text reveal" style="margin-bottom: 60px;">
+      <span class="lead">Hay cosas que todavía no he vivido contigo. Pero las imagino. Las deseo. Y algún día, si tú quieres, van a ser reales.</span>
+    </p>
+    <ul class="reasons-list reveal">
+      <li>
+        <div class="r-text">Quiero conocerlo. Sentarme con ustedes. Ver cómo es él cuando se ríe, cuando te busca, cuando te necesita.</div>
+      </li>
+      <li>
+        <div class="r-text">Quiero verte ser mamá de cerca. Sin filtros, sin explicaciones. Solo viéndote ser tú con él.</div>
+      </li>
+      <li>
+        <div class="r-text">Quiero que me presentes. Que digas "él es Cristian" con orgullo, como dices su nombre.</div>
+      </li>
+      <li>
+        <div class="r-text">Quiero aprender de ti. Que me cuentes cómo lo crias, qué te preocupa, qué te hace feliz. Quiero entender tu mundo.</div>
+      </li>
+      <li>
+        <div class="r-text">Quiero ser parte. No invadir, no reemplazar. Solo estar. Sumar. Acompañar.</div>
+      </li>
+      <li>
+        <div class="r-text">Quiero los días tranquilos. Los domingos juntos. Las comidas en casa. Las cosas simples que se vuelven eternas.</div>
+      </li>
+      <li>
+        <div class="r-text">Quiero todo lo que venga. Contigo. Con él. Con los dos. Porque cuando te quiero, te quiero entera, con tu vida y tu historia.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section class="chapter">
+  <div class="container">
+    <div class="chapter-number">03</div>
+    <div class="chapter-label reveal">Capítulo tres</div>
+    <h2 class="chapter-title reveal">Lo que <em>respeto</em> de ti.</h2>
+    <div class="chapter-text reveal">
+      <p class="lead">Ser mamá no es fácil. Y tú lo haces todos los días. Eso, para mí, es lo más grande que hay.</p>
+      <p>No sé todo lo que has pasado. No sé las noches que no has dormido, las preocupaciones que has callado, las veces que te has sentido cansada y has seguido. Pero lo imagino. Y te admiro por eso.</p>
+      <p>Admiro que sigas siendo tú. Que no te hayas perdido en el rol. Que sigas siendo mujer, amiga, persona. Que sigas riendo, soñando, queriendo.</p>
+      <p>Admiro que me hayas dejado entrar en tu vida, sabiendo lo que eres, sabiendo lo que tienes. Eso no es poco. Eso es confiar. Y yo no voy a fallarte.</p>
+      <p>Hoy no te voy a pedir nada. Solo quiero que sepas una cosa: <em>te veo</em>. Te veo como mujer. Te veo como mamá. Te veo como la persona que eres. Y todo lo que eres, me parece increíble.</p>
+    </div>
+  </div>
+</section>
+
+<section class="letter-section">
+  <div class="letter-wrapper">
+    <div class="letter-header reveal">
+      <div class="small">Carta final</div>
+      <h2>Para ti,<br>en tu día.</h2>
+    </div>
+    <div class="letter-body reveal">
+      <p class="dropcap">Hoy es ocho de diciembre. Hoy te celebran en medio mundo, pero ninguno de esos mensajes va a decir lo que yo quiero decirte. Ninguna flor va a durar lo que dura lo que siento cuando pienso en ti.</p>
+      <p>Quiero que sepas algo, y quiero que lo guardes: <em>eres extraordinaria</em>. No porque lo diga yo. Sino porque lo demuestra cada día, cada gesto, cada desvelo, cada vez que das todo sin esperar nada a cambio.</p>
+      <p>Cuando te conocí, ya sabía que eras especial. Pero cuando supe que eras mamá, supe que eras otra cosa. Algo que no tiene palabra todavía. Algo que solo se entiende conociéndote.</p>
+      <p>No he conocido a tu hijo todavía. No he visto los momentos que tienes con él. Pero sé que son sagrados. Sé que son tuyos. Y respeto eso. No necesito estar en todo para quererlos. Solo necesito estar cuando tú me dejes estar.</p>
+      <p>Tu hijo tiene la mejor versión del amor. La que no se rinde. La que no mide. La que se queda. Y yo tengo la mejor versión de la suerte: la de conocerte, la de quererte, la de aprender de ti.</p>
+      <p>Quiero estar en los días de madre que vengan. Quiero estar en los buenos y en los cansados. En los de risas y en los de lágrimas. Quiero ser parte de esto que eres tú, con tu historia, con tu hijo, con tu vida entera.</p>
+      <p>Feliz día, mi amor. Eres increíble. Eres fuerte. Eres amor. Eres la mejor mamá que conozco, aunque todavía no haya visto todo lo que haces.</p>
+      <p>Y yo te amo. A ti. A lo que eres. A lo que has construido. A lo que vamos a construir. Siempre.</p>
+    </div>
+    <div class="letter-signature reveal">
+      <div class="handwritten">Cristian</div>
+      <div class="date">08 de diciembre, 2026 · Panamá</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="monogram">— C & ella —</div>
+  <div class="small-text">Hecho con amor · 2026</div>
+</footer>
+
+<script>
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+let scrolled = false;
+window.addEventListener('scroll', () => {
+  if (!scrolled && window.scrollY > 100) {
+    scrolled = true;
+    const hint = document.querySelector('.scroll-hint');
+    if (hint) {
+      hint.style.transition = 'opacity 0.6s';
+      hint.style.opacity = '0';
+    }
+  }
+});
+</script>
+
+</body>
+</html>
